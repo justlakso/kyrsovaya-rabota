@@ -92,6 +92,7 @@ namespace Auth {
 
             JObj o;
             if (r.size() < 3 || !verify_password(p, r[2])) {
+                write_log("FAILED", "Login failed: " + u);
                 res.status = 401;
                 o.str("error", "Invalid credentials");
             } else {
